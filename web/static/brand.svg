@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 0 100 66">
+    <defs>
+      <linearGradient id="uh-ring" x1="0" y1="18" x2="83" y2="48" gradientUnits="userSpaceOnUse"><stop stop-color="#7872ea"/><stop offset=".52" stop-color="#5268d8"/><stop offset="1" stop-color="#59b8d7"/></linearGradient>
+      <linearGradient id="uh-black" x1="0" y1="-10" x2="0" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#19212f"/><stop offset=".55" stop-color="#252f40"/><stop offset="1" stop-color="#455369"/></linearGradient>
+      <linearGradient id="uh-white" x1="0" y1="-10" x2="0" y2="8" gradientUnits="userSpaceOnUse"><stop stop-color="#ffffff"/><stop offset=".5" stop-color="#e6eff6"/><stop offset="1" stop-color="#a6bfd4"/></linearGradient>
+      <linearGradient id="uh-gold" x1="-3" y1="-9" x2="2" y2="9" gradientUnits="userSpaceOnUse"><stop stop-color="#a17145"/><stop offset=".48" stop-color="#e3c795"/><stop offset="1" stop-color="#9b6b43"/></linearGradient>
+      <pattern id="uh-hex" width="7" height="6.06" patternUnits="userSpaceOnUse"><path d="M1.75 0H5.25L7 3.03L5.25 6.06H1.75L0 3.03Z" fill="none" stroke="#c76559" stroke-width=".45" opacity=".8"/></pattern>
+    </defs>
+    <path d="M42 33C32 18 20 14 11 19C-2 27 0 45 12 48C24 52 34 42 42 33C50 24 60 14 72 18C85 22 86 40 74 47C64 54 52 48 42 33Z" fill="none" stroke="url(#uh-ring)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+    <path d="M5 11C-10 24-9 42 5 54C-4 39-3 25 5 11Z" fill="#7a77e3" opacity=".7"/>
+    <path d="M79 11C94 24 93 42 79 54C88 39 87 25 79 11Z" fill="#58aeca" opacity=".7"/>
+    <g transform="translate(23 47) rotate(-45)">
+      <path d="M0-6L6-10C16-4 34-3 52-12C46 4 28 9 0 6Z" fill="url(#uh-black)" stroke="#8b9bab" stroke-width=".7" stroke-linejoin="round"/>
+      <path d="M0-6L6-10C16-4 34-3 52-12C46 4 28 9 0 6Z" fill="url(#uh-hex)"/>
+      <path d="M1 5C25 8 43 3 51-10C40 5 22 5 1 3Z" fill="#a3afbb" opacity=".75"/>
+      <path d="M0-2L16 0L1 2Z" fill="#d5dee7"/>
+      <path d="M-2-10L2-9L1 8L-3 10Q-5 1-2-10Z" fill="url(#uh-gold)" stroke="#8d6446" stroke-width=".6"/>
+      <path d="M-14-2.2L-4-2L-4 2L-14 2.2Z" fill="#222b38" stroke="#718096" stroke-width=".5"/>
+      <path d="M-12-2L-10 2M-9-2L-7 2M-6-2L-4 2" stroke="#78889a" stroke-width=".55"/>
+      <path d="M-15-3L-13-3L-13 3L-15 3Q-17 0-15-3Z" fill="url(#uh-gold)"/>
+      <circle cx=".1" cy="0" r="3" fill="#f2f2e8" stroke="#b8a68e" stroke-width=".6"/>
+      <path d="M.1-3A3 3 0 0 1 .1 3A1.5 1.5 0 0 1 .1 0A1.5 1.5 0 0 0 .1-3Z" fill="#222a35"/>
+    </g>
+    <g transform="translate(61 47) rotate(-135) scale(1 -1)">
+      <path d="M0-6L6-10C16-4 34-3 52-12C46 4 28 9 0 6Z" fill="url(#uh-white)" stroke="#61778e" stroke-width=".8" stroke-linejoin="round"/>
+      <path d="M1 5C25 8 43 3 51-10C40 5 22 5 1 3Z" fill="#ffffff"/>
+      <path d="M0-2L17 0L1 2Z" fill="#293749"/>
+      <path d="M5-7Q22-2 43-8" fill="none" stroke="#ffffff" stroke-width=".65" opacity=".9"/>
+      <path d="M-2-10L2-9L1 8L-3 10Q-5 1-2-10Z" fill="url(#uh-gold)" stroke="#8d6446" stroke-width=".6"/>
+      <path d="M-14-2.2L-4-2L-4 2L-14 2.2Z" fill="#222b38" stroke="#718096" stroke-width=".5"/>
+      <path d="M-12-2L-10 2M-9-2L-7 2M-6-2L-4 2" stroke="#78889a" stroke-width=".55"/>
+      <path d="M-15-3L-13-3L-13 3L-15 3Q-17 0-15-3Z" fill="url(#uh-gold)"/>
+      <circle cx=".1" cy="0" r="3" fill="#222a35" stroke="#b8a68e" stroke-width=".6"/>
+      <path d="M.1-3A3 3 0 0 1 .1 3A1.5 1.5 0 0 1 .1 0A1.5 1.5 0 0 0 .1-3Z" fill="#f2f2e8"/>
+    </g>
+    </svg>

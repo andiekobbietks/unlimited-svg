@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <clipPath id="round-scene">
+      <circle cx="512" cy="512" r="407"/>
+    </clipPath>
+  </defs>
+  <g id="background">
+    <path fill="#ffffff" d="M0 0H1024V1024H0Z"/>
+  </g>
+  <g id="sky">
+    <circle cx="512" cy="512" r="407" fill="#dce5ff"/>
+  </g>
+  <g id="sun">
+    <circle cx="608" cy="323" r="91" fill="#ff914d"/>
+  </g>
+  <g id="mountains" clip-path="url(#round-scene)">
+    <g id="mountain-faces">
+      <path fill="#9182e3" d="M105 632 283 376 411 510 556 307 739 519 748 510 896 654 896 919H105Z"/>
+    </g>
+    <g id="snowcap">
+      <path fill="#e5e5fc" d="M242 434 283 376 341 434 307 421 294 431 281 408 268 429Z"/>
+    </g>
+    <g id="lower-mountain-faces">
+      <path fill="#5751b9" d="M152 702 276 594 370 646 490 494 638 651 748 510 896 654V919H152Z"/>
+    </g>
+    <g id="foreground-ridge">
+      <path fill="#35357b" d="M152 702 232 686 348 714 472 653 623 744 736 686 831 726 896 699V919H152Z"/>
+    </g>
+    <g id="ridge-highlights">
+      <path fill="#b3a8f0" d="M298 766H505C509 766 512 769 512 773 512 777 509 779 505 779H298C294 779 291 777 291 773 291 769 294 766 298 766Z"/>
+      <path fill="#9c91e6" d="M461 801H646C650 801 653 804 653 807 653 811 650 814 646 814H461C458 814 455 811 455 807 455 804 458 801 461 801Z"/>
+    </g>
+  </g>
+</svg>

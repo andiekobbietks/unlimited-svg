@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src blob: data:; font-src data:; worker-src blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>GIF export · Unlimited SVG Works</title>
+  <link rel="stylesheet" href="studio.css">
+  <style id="ds-fonts"></style>
+  <script defer src="vendor/fonts.js"></script>
+  <script defer src="vendor/encoder.js"></script>
+  <script defer src="vendor/fflate.js"></script>
+  <script defer src="player.js"></script>
+  <script defer src="studio.js"></script>
+</head>
+<body class="empty">
+  <div class="case-tools">
+    <label class="case-picker" for="ds-picker">Case <select id="ds-picker" disabled></select></label>
+    <div class="file-actions">
+      <button id="ds-files-btn" type="button">Import files</button>
+      <input id="ds-files" type="file" multiple accept=".svg,image/*" hidden>
+      <button id="ds-folder-btn" type="button">Import folder</button>
+      <input id="ds-folder" type="file" webkitdirectory multiple hidden>
+    </div>
+  </div>
+  <div class="preview">
+    <div class="pane-labels" aria-hidden="true"><span>Original</span><span>SVG rendering</span><span>SVG source</span></div>
+    <div id="ds-viewport">
+      <main id="ds-stage" aria-label="Original image, drawing replay and synchronized SVG source">
+        <div class="board"><div id="ds-ref-sheet" class="sheet"><img id="ds-ref" alt="Original image"></div></div>
+        <div class="board"><div id="ds-sheet" class="sheet">
+          <div id="ds-art"></div>
+          <svg id="ds-trace" aria-hidden="true"><g id="ds-scratch" visibility="hidden"></g><path id="ds-guide-edge" fill="none" stroke="white" opacity=".72" stroke-linecap="round" stroke-linejoin="round"/><path id="ds-guide" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg id="ds-mouse" aria-hidden="true"><g id="ds-cursor"><circle id="ds-contact" r="11" fill="#a8f1bf" fill-opacity=".56" stroke="#186247" stroke-width="1.5"/><path d="M0 0 9 38 16.5 25.7 24 40 30 36.6 22.6 23.2 36 22Z" fill="#fffdf6" stroke="#15251e" stroke-width="3.1" stroke-linejoin="round"/></g></svg>
+        </div></div>
+        <div id="ds-code" tabindex="0" aria-label="SVG source at the current drawing position"><div id="ds-code-clip"></div></div>
+      </main>
+    </div>
+    <nav id="ds-controls" aria-label="Replay controls">
+      <span id="ds-title" hidden></span>
+      <button id="ds-play" type="button" aria-label="Play replay" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path id="ds-play-icon" d="M6 3.6 20 12 6 20.4Z"/></svg></button>
+      <input id="ds-seek" type="range" min="0" max="1" value="0" step=".001" aria-label="Replay position" disabled>
+      <span id="ds-clock"><span id="ds-time">00:00</span> / <span id="ds-duration">00:24</span></span>
+      <a id="ds-download" download>Save SVG</a>
+    </nav>
+  </div>
+  <div class="settings">
+    <label for="ds-seconds">Duration (s)<input id="ds-seconds" type="number" min="1" max="600" step=".1" value="24" required></label>
+    <button type="button" id="ds-apply" hidden>Apply to all</button>
+    <label for="ds-width">Width<select id="ds-width"><option value="960">960 px</option><option value="1280">1280 px</option><option value="1600">1600 px</option><option value="1920" selected>1920 px</option><option value="2560">2560 px</option><option value="3840">3840 px</option></select></label>
+    <label for="ds-fps">Frame rate<select id="ds-fps"><option value="10">10 fps</option><option value="15" selected>15 fps</option><option value="20">20 fps</option><option value="25">25 fps</option></select></label>
+  </div>
+  <div class="export-actions">
+    <div class="feedback"><span id="ds-status" role="status"></span><a id="ds-result" hidden></a></div>
+    <button id="ds-cancel" type="button" hidden>Cancel export</button>
+    <button id="ds-zip" type="button" disabled>Export all as ZIP</button>
+    <button id="ds-export" class="primary" type="button" disabled>Export GIF</button>
+  </div>
+  <pre id="ds-report" hidden></pre>
+</body>
+</html>
