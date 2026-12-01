@@ -163,3 +163,67 @@ class StreamingSVG {
     return Array.from(shapes).some(el => !el.closest("defs,clipPath,mask,pattern,marker,symbol,filter")) ? root : null;
   }
 }
+
+// --- live pen cursor -------------------------------------------------------
+function pathEnd(d) {
+  const tokens = d.match(/[MmLlHhVvCcSsQqTtAaZz]|[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/g) || [];
+  let i = 0, cx = 0, cy = 0, sx = 0, sy = 0, cmd = "";
+  const num = () => Number(tokens[i++]);
+  while (i < tokens.length) {
+    const t = tokens[i];
+    if (/[A-Za-z]/.test(t)) { cmd = t; i++; if (cmd === "Z" || cmd === "z") { cx = sx; cy = sy; continue; } }
+    const rel = cmd === cmd.toLowerCase(), ox = rel ? cx : 0, oy = rel ? cy : 0;
+    switch (cmd.toUpperCase()) {
+      case "M": cx = ox + num(); cy = oy + num(); sx = cx; sy = cy; cmd = rel ? "l" : "L"; break;
+      case "L": cx = ox + num(); cy = oy + num(); break;
+      case "H": cx = ox + num(); break;
+      case "V": cy = oy + num(); break;
+      case "C": num(); num(); num(); num(); cx = ox + num(); cy = oy + num(); break;
+      case "S": num(); num(); cx = ox + num(); cy = oy + num(); break;
+      case "Q": num(); num(); cx = ox + num(); cy = oy + num(); break;
+      case "T": cx = ox + num(); cy = oy + num(); break;
+      case "A": num(); num(); num(); num(); num(); cx = ox + num(); cy = oy + num(); break;
+      default: return null;
+    }
+  }
+  return {x: cx, y: cy};
+}
+
+function penPoint(root) {
+  const shapes = Array.from(root.querySelectorAll("path,polyline,polygon,line,rect,circle,ellipse"))
+    .filter(el => !el.closest("defs,clipPath,mask,pattern,marker,symbol,filter"));
+  if (!shapes.length) return null;
+  const el = shapes[shapes.length - 1], tag = el.localName, n = a => Number(el.getAttribute(a)) || 0;
+  if (tag === "path") return pathEnd(el.getAttribute("d") || "");
+  if (tag === "polyline" || tag === "polygon") {
+    const nums = (el.getAttribute("points") || "").trim().split(/[\s,]+/).map(Number).filter(v => !Number.isNaN(v));
+    return nums.length >= 2 ? {x: nums[nums.length - 2], y: nums[nums.length - 1]} : null;
+  }
+  if (tag === "line") return {x: n("x2"), y: n("y2")};
+  if (tag === "rect") return {x: n("x") + n("width"), y: n("y") + n("height")};
+  if (tag === "circle" || tag === "ellipse") return {x: n("cx"), y: n("cy")};
+  return null;
+}
+
+function attachPen(root) {
+  const p = penPoint(root);
+  if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y)) return;
+  const box = root.viewBox && root.viewBox.baseVal;
+  const w = (box && box.width) || Number(root.getAttribute("width")) || 1000;
+  const h = (box && box.height) || Number(root.getAttribute("height")) || 1000;
+  const r = Math.hypot(w, h) * 0.005;
+  const doc = root.ownerDocument, ns = "http://www.w3.org/2000/svg";
+  const g = doc.createElementNS(ns, "g");
+  g.setAttribute("pointer-events", "none");
+  const fill = doc.createElementNS(ns, "circle");
+  fill.setAttribute("cx", p.x); fill.setAttribute("cy", p.y); fill.setAttribute("r", r);
+  fill.setAttribute("fill", "#3f67e6"); fill.setAttribute("fill-opacity", "0.82");
+  const edge = doc.createElementNS(ns, "circle");
+  edge.setAttribute("cx", p.x); edge.setAttribute("cy", p.y); edge.setAttribute("r", r);
+  edge.setAttribute("fill", "none"); edge.setAttribute("stroke", "#ffffff"); edge.setAttribute("stroke-width", r * 0.36);
+  const ring = doc.createElementNS(ns, "circle");
+  ring.setAttribute("cx", p.x); ring.setAttribute("cy", p.y); ring.setAttribute("r", r * 1.28);
+  ring.setAttribute("fill", "none"); ring.setAttribute("stroke", "#1e3a8a"); ring.setAttribute("stroke-width", r * 0.14);
+  g.append(fill, edge, ring);
+  root.appendChild(g);
+}

@@ -148,6 +148,7 @@ function drawPreview() {
   lastPreviewAt = performance.now();
   const root = streamPreview.snapshot(rawText);
   if (!root) return;
+  attachPen(root);
   const previous = previewURL;
   previewURL = svgBlobURL(originalCanvas(root, inputFrame));
   showResult();
@@ -323,7 +324,12 @@ async function generate() {
   firstOutput = 0; firstTokenCount = 0; completedTokens = 0;
   clearResult();
   streamPreview = new StreamingSVG();
-  notice("Sending the image to the model…", "busy");
+  const queuedAt = performance.now();
+  const queueTick = setInterval(() => {
+    if (generating !== controller) return;
+    notice("Queued · waiting for a model replica · " + Math.round((performance.now() - queuedAt) / 1000) + "s", "busy");
+  }, 1000);
+  notice("Queued · waiting for a model replica…", "busy");
   const data = new FormData(decodingForm);
   data.append("image", preparedPNG, preparedPNG.type === "image/png" ? "model-input.png" : "model-input.jpg");
   data.append("resolution", resolution);
@@ -338,11 +344,11 @@ async function generate() {
       if (item.error) throw new Error(item.error);
       if (item.prompt_tokens) {
         outputLimit = item.max_tokens;
-        notice("Generating SVG · " + item.prompt_tokens.toLocaleString("en-US") + " input tokens", "busy");
+        notice("Prefilling · " + item.prompt_tokens.toLocaleString("en-US") + " input tokens", "busy");
       }
       if (item.text) {
         completedTokens = item.completion_tokens ?? completedTokens;
-        if (!firstOutput) { firstOutput = performance.now(); firstTokenCount = completedTokens; }
+        if (!firstOutput) { clearInterval(queueTick); firstOutput = performance.now(); firstTokenCount = completedTokens; notice("Generating SVG · streaming…", "busy"); }
         rawText += item.text; schedulePreview(); scheduleResult();
       }
       if (item.finish) {
@@ -367,7 +373,7 @@ async function generate() {
     if (controller.signal.aborted) notice("Generation stopped.");
     else notice(err.message, "error");
   } finally {
-    clearInterval(clock);
+    clearInterval(clock); clearInterval(queueTick);
     if (generating === controller) { stopPreview(); generating = null; showResult(); }
   }
 }
