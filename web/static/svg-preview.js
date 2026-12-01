@@ -211,7 +211,7 @@ function attachPen(root) {
   const box = root.viewBox && root.viewBox.baseVal;
   const w = (box && box.width) || Number(root.getAttribute("width")) || 1000;
   const h = (box && box.height) || Number(root.getAttribute("height")) || 1000;
-  const r = Math.hypot(w, h) * 0.003;
+  const r = Math.hypot(w, h) * 0.0005;
   const doc = root.ownerDocument, ns = "http://www.w3.org/2000/svg";
   const g = doc.createElementNS(ns, "g");
   g.setAttribute("pointer-events", "none");
