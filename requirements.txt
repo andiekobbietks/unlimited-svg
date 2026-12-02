@@ -1,5 +1,20 @@
-fastapi>=0.115,<1
-uvicorn[standard]>=0.30,<1
-httpx>=0.27,<1
-pillow>=10,<14
-python-multipart>=0.0.9,<1
+# The official baidu/Unlimited-SVG recipe (model card, infer_hf.py) pins
+# transformers 4.46.3 + huggingface-hub 0.36.0 — that is the stack the vendored
+# remote code is validated against, so keep it. sdk_version pins gradio 6.13.0:
+# the newest line verified to stream /call/v2 identically to 6.20.0 (A/B probe)
+# while accepting hub 0.36 — 6.17+ lines require huggingface-hub>=1.2, which
+# conflicts with the vendored 4.46.3 stack.
+# pillow is supplied by gradio itself (<13).
+torch==2.8.0
+torchvision==0.23.0
+transformers==4.46.3
+tokenizers==0.20.3
+safetensors==0.8.0
+huggingface-hub==0.36.0
+accelerate==1.16.0
+einops==0.8.2
+addict==2.4.0
+easydict==1.14
+matplotlib
+requests==2.34.2
+hf_transfer
