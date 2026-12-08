@@ -28,8 +28,6 @@ jobs:
           git lfs version
 
       - name: Clone the owner Space using the supplied upstream URL
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: |
           set -euo pipefail
           git clone https://huggingface.co/spaces/andiekobbie/Unlimited-SVG upstream
