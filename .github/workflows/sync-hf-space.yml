@@ -1,0 +1,52 @@
+name: Sync Hugging Face Space upstream
+
+on:
+  push:
+    branches:
+      - automation/hf-space-sync
+    paths:
+      - .github/workflows/sync-hf-space.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: hf-space-upstream-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install Git Xet and Git LFS
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes curl unzip git-lfs
+          curl --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/huggingface/xet-core/refs/heads/main/git_xet/install.sh | sh
+          git xet --version
+          git lfs version
+
+      - name: Clone the owner Space using the supplied upstream URL
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          set -euo pipefail
+          git clone https://huggingface.co/spaces/andiekobbie/Unlimited-SVG upstream
+          cd upstream
+          git lfs fetch --all origin
+          git lfs checkout
+          echo "Source HEAD: $(git rev-parse HEAD)"
+          echo "Tracked files: $(git ls-files | wc -l)"
+          echo "Recent source history:"
+          git log -5 --oneline
+
+      - name: Replace GitHub main with the Hugging Face Space history and files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd upstream
+          git remote add github "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force github HEAD:refs/heads/main
+          git push --force github HEAD:refs/heads/hf-upstream
